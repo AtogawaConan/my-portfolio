@@ -34,12 +34,12 @@
     <section id="reel-section" class="yupyee-hero-reel-row" aria-label="トップ映像">
       <div class="yupyee-hero-reel-row">
   <div class="yupyee-reel-stage" id="yupyee-reel">
-          <video class="yupyee-reel-video is-active" src="assets/videos/6718-195124814.mp4" muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/65032-512069374.mp4" muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/242896.mp4" muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/7327-199383333.mp4" muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/325502.mp4" muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/147572-791696914.mp4" muted playsinline preload="metadata"></video>
+                    <video class="yupyee-reel-video is-active" src="assets/videos/6718-195124814.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="yupyee-reel-video" src="assets/videos/65032-512069374.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="yupyee-reel-video" src="assets/videos/242896.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="yupyee-reel-video" src="assets/videos/7327-199383333.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="yupyee-reel-video" src="assets/videos/325502.mp4" autoplay loop muted playsinline preload="metadata"></video>
+          <video class="yupyee-reel-video" src="assets/videos/147572-791696914.mp4" autoplay loop muted playsinline preload="metadata"></video>
       </div>
   <aside class="yupyee-reel-aside" aria-label="映像横画像"><img src="assets/images/rimuru.jpeg" alt="リムル 画像" loading="lazy"></aside>
 </div>
@@ -139,5 +139,25 @@
       </div>
     </div>
   </footer>
+<script>
+(() => {
+  const videos = [...document.querySelectorAll('video.yupyee-reel-video')];
+  if (!videos.length) return;
+  const playActive = () => {
+    const active = videos.find(v => v.classList.contains('is-active')) || videos[0];
+    videos.forEach(v => {
+      if (v !== active) v.pause();
+    });
+    active.muted = true;
+    active.playsInline = true;
+    active.play().catch(() => {});
+  };
+  playActive();
+  document.addEventListener('pointerdown', playActive, { once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) playActive();
+  });
+})();
+</script>
 </body>
 </html>
