@@ -1770,7 +1770,7 @@ main,
   text-align: left !important;
 }
 
-/* === card-side-arrows === */
+/* === article-cards-clean === */
 #latest-articles,
 #latest-articles .tg-cards-wrap,
 #latest-articles .tg-cards,
@@ -1780,14 +1780,10 @@ main,
   border-bottom: none !important;
 }
 
-.tg-cards-wrap {
-  position: relative !important;
-}
-
 .tg-cards,
 #latest-articles .tg-cards {
   overflow-x: auto !important;
-  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
   scrollbar-width: none !important;
   -ms-overflow-style: none !important;
 }
@@ -1797,33 +1793,17 @@ main,
 .yupyee-card-scrollbar,
 .yupyee-card-arrow,
 .yupyee-card-track,
-.yupyee-card-thumb {
+.yupyee-card-thumb,
+.yupyee-slide-btn {
   display: none !important;
 }
 
-.yupyee-slide-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 3;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(24, 24, 23, 0.18);
-  background: rgba(255, 255, 255, 0.94);
-  color: #181817;
-  font-size: 20px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+.tg-cards .tg-card {
+  scroll-snap-align: start;
+  border: 1px solid rgba(24, 24, 23, 0.16) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
 }
 
-.yupyee-slide-prev { left: 8px; }
-.yupyee-slide-next { right: 8px; }
-
-.yupyee-slide-btn:disabled {
-  opacity: 0.25;
-  cursor: default;
+.tg-cards .tg-card:hover {
+  border-color: rgba(24, 24, 23, 0.34) !important;
 }
