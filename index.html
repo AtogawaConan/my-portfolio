@@ -34,12 +34,12 @@
     <section id="reel-section" class="yupyee-hero-reel-row" aria-label="トップ映像">
       <div class="yupyee-hero-reel-row">
   <div class="yupyee-reel-stage" id="yupyee-reel">
-                              <video class="yupyee-reel-video is-active" src="assets/videos/6718-195124814.mp4" autoplay loop muted playsinline preload="auto"></video>
-          <video class="yupyee-reel-video" src="assets/videos/65032-512069374.mp4" autoplay loop muted playsinline preload="auto"></video>
-          <video class="yupyee-reel-video" src="assets/videos/242896.mp4" autoplay loop muted playsinline preload="auto"></video>
-          <video class="yupyee-reel-video" src="assets/videos/7327-199383333.mp4" autoplay loop muted playsinline preload="auto"></video>
-          <video class="yupyee-reel-video" src="assets/videos/325502.mp4" autoplay loop muted playsinline preload="auto"></video>
-          <video class="yupyee-reel-video" src="assets/videos/147572-791696914.mp4" autoplay loop muted playsinline preload="auto"></video>
+                              <video class="yupyee-reel-video is-active" src="assets/videos/6718-195124814.mp4" autoplay muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/65032-512069374.mp4" autoplay muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/242896.mp4" autoplay muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/7327-199383333.mp4" autoplay muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/325502.mp4" autoplay muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/147572-791696914.mp4" autoplay muted playsinline preload="auto"></video>
       </div>
   <aside class="yupyee-reel-aside" aria-label="映像横画像"><img src="assets/images/rimuru.jpeg" alt="リムル 画像" loading="lazy"></aside>
 </div>
@@ -141,21 +141,25 @@
   </footer>
 <script>
 (() => {
+  if (window.__yupyeeReelInitialized) return;
+  window.__yupyeeReelInitialized = true;
+
   const videos = [...document.querySelectorAll('video.yupyee-reel-video')];
   if (!videos.length) return;
 
-  const INTERVAL_MS = 6500;
+  const MAX_HOLD_MS = 10000;
   let index = Math.max(0, videos.findIndex(v => v.classList.contains('is-active')));
-  let timer = null;
+  let fallbackTimer = null;
+  let switching = false;
   const pauseTimers = new WeakMap();
 
-  const ensurePlay = (v) => {
+  const playOnce = (v) => {
     v.muted = true;
     v.defaultMuted = true;
     v.playsInline = true;
-    v.loop = true;
+    v.loop = false;
 
-    const tryPlay = () => {
+    const run = () => {
       const pr = v.play();
       if (pr && typeof pr.catch === 'function') {
         pr.catch((err) => console.warn('[reel play blocked]', v.getAttribute('src'), err));
@@ -163,17 +167,25 @@
     };
 
     if (v.readyState >= 2) {
-      tryPlay();
+      run();
     } else {
       v.preload = 'auto';
       v.load();
-      v.addEventListener('canplay', tryPlay, { once: true });
+      v.addEventListener('canplay', run, { once: true });
     }
   };
 
   const activate = (nextIdx, resetTime = true) => {
+    if (switching) return;
+    switching = true;
+
     const prevIndex = index;
     index = ((nextIdx % videos.length) + videos.length) % videos.length;
+
+    if (fallbackTimer) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
 
     videos.forEach((v, i) => {
       const prevTimer = pauseTimers.get(v);
@@ -188,7 +200,7 @@
         if (resetTime && i !== prevIndex) {
           try { v.currentTime = 0; } catch (_) {}
         }
-        ensurePlay(v);
+        playOnce(v);
       } else {
         const wasActive = v.classList.contains('is-active');
         v.classList.remove('is-active');
@@ -205,33 +217,38 @@
         }
       }
     });
-  };
 
-  const restartTimer = () => {
-    if (timer) clearInterval(timer);
-    timer = setInterval(() => activate(index + 1, true), INTERVAL_MS);
+    // ended が発火しない環境向けの保険（1回分を超えたときだけ次へ）
+    fallbackTimer = setTimeout(() => {
+      activate(index + 1, true);
+    }, MAX_HOLD_MS);
+
+    queueMicrotask(() => { switching = false; });
   };
 
   videos.forEach((v, i) => {
+    v.addEventListener('ended', () => {
+      if (i === index) activate(index + 1, true);
+    });
     v.addEventListener('error', () => {
       console.error('[reel video error]', i, v.getAttribute('src'), v.error);
-      if (i === index) {
-        activate(index + 1, true);
-        restartTimer();
-      }
+      if (i === index) activate(index + 1, true);
     });
   });
 
   activate(index, false);
-  restartTimer();
 
-  document.addEventListener('pointerdown', () => ensurePlay(videos[index]), { once: true });
+  document.addEventListener('pointerdown', () => playOnce(videos[index]), { once: true });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (timer) clearInterval(timer);
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
     } else {
-      ensurePlay(videos[index]);
-      restartTimer();
+      playOnce(videos[index]);
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      fallbackTimer = setTimeout(() => activate(index + 1, true), MAX_HOLD_MS);
     }
   });
 })();
