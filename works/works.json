@@ -1,0 +1,11 @@
+[
+  {
+    "id": "cp-sample-runner",
+    "category": "CLI / C++",
+    "title": "cp-sample-runner",
+    "description": "AtCoder向けサンプル実行・検証ツール。",
+    "date": "2026-12-21",
+    "file": "articles/works/cp-sample-runner.html",
+    "url": "https://github.com/AtogawaConan/cp-sample-runner"
+  }
+]

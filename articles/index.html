@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#f4f2ed">
+  <title>Yupyee's record</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header class="tg-hd" id="top">
+    <div class="tg-hd-inner">
+      <a class="tg-logo" href="../index.html">Yupyee</a>
+      <nav class="tg-nav" aria-label="メインナビゲーション">
+        <a href="../index.html">ホーム</a>
+        <a href="../index.html#profile">自己紹介</a>
+        <div class="tg-nav-item tg-has-mega">
+          <a href="../articles/index.html" aria-current="page">記事 <span class="tg-pm" aria-hidden="true">+</span></a>
+          <div class="tg-mega" role="menu" aria-label="記事カテゴリー">
+            <a href="../articles/index.html">すべて見る</a>
+            <a href="../articles/index.html?cat=math">数学</a>
+            <a href="../articles/index.html?cat=programming">キョウプロ</a>
+          </div>
+        </div>
+        <a href="../works.html">作品</a>
+      </nav>
+    </div>
+  </header>
+  <main class="tg-wrap">
+    <section class="tg-sec">
+      <div class="tg-sec-head">
+        <div>
+          <span class="tg-idx">01 / ARTICLES</span>
+          <h1>記事一覧</h1>
+          <p class="tg-sub">いろんなことを記事にまとめていきます</p>
+        </div>
+      </div>
+      <div class="tg-filter">
+        <input id="article-search-input" type="search" placeholder="キーワード検索" aria-label="記事検索">
+        <select id="article-category-select" aria-label="カテゴリー絞り込み">
+          <option value="all">すべて</option>
+          <option value="math">数学</option>
+          <option value="programming">キョウプロ</option>
+          <option value="other">その他</option>
+        </select>
+      </div>
+      <div class="tg-cards" id="article-list"></div>
+    </section>
+  </main>
+  <script src="articles.js"></script>
+  <script>initArticlesPage("all");</script>
+<!-- YUPYEE_NATURE_START -->
+<script>
+(() => {
+  const frames = [
+    { src: "assets/images/S__2195464_0.jpg", alt: "山と湖",     from: "perspective(1100px) rotateY(-6deg) rotateX(3deg) scale(1.09) translate3d(-2%, -1%, 0)",   to: "perspective(1100px) rotateY(6deg) rotateX(-2.5deg) scale(1.18) translate3d(2%, 1.5%, 0)" },
+    { src: "assets/images/S__2195465_0.jpg", alt: "木漏れ日の森", from: "perspective(1100px) rotateX(5deg) rotateY(4deg) scale(1.17) translate3d(2%, -1.5%, 0)",     to: "perspective(1100px) rotateX(-4deg) rotateY(-5deg) scale(1.09) translate3d(-2%, 1%, 0)" },
+    { src: "assets/images/S__2195466_0.jpg", alt: "霧の緑の丘", from: "perspective(1100px) rotateY(5.5deg) rotateX(-3deg) scale(1.09) translate3d(-1.5%, 1.5%, 0)", to: "perspective(1100px) rotateY(-6deg) rotateX(4deg) scale(1.18) translate3d(2%, -1.5%, 0)" },
+    { src: "assets/images/S__2195467_0.jpg", alt: "朝焼けの山稜", from: "perspective(1100px) rotateX(-5deg) rotateY(-3.5deg) scale(1.16) translate3d(2%, 1%, 0)",    to: "perspective(1100px) rotateX(4.5deg) rotateY(5deg) scale(1.09) translate3d(-2%, -1%, 0)" },
+    { src: "assets/images/S__2195468_0.jpg", alt: "穏やかな海",   from: "perspective(1100px) rotateY(-5deg) rotateX(4deg) scale(1.09) translate3d(1.5%, -1%, 0)",    to: "perspective(1100px) rotateY(5.5deg) rotateX(-3deg) scale(1.17) translate3d(-1.5%, 1.5%, 0)" },
+  ];
+
+  const baseImg = document.getElementById("daily-wallpaper") || document.querySelector(".tg-hero img");
+  if (!baseImg) return;
+
+  const host = baseImg.parentElement;
+  host.classList.add("yupyee-nature-stage");
+
+  let layerB = host.querySelector(".yupyee-nature-layer-b");
+  if (!layerB) {
+    layerB = document.createElement("img");
+    layerB.className = baseImg.className + " yupyee-nature-layer yupyee-nature-layer-b";
+    layerB.setAttribute("aria-hidden", "true");
+    host.appendChild(layerB);
+  }
+  baseImg.classList.add("yupyee-nature-layer", "yupyee-nature-layer-a");
+
+  const layers = [baseImg, layerB];
+  const DURATION = 6800; // 1枚の角度変化時間 (ms)
+  const WIPE = 1600;     // グラデーション切替時間 (ms)
+
+  let active = 0;
+  let frameIdx = 0;
+
+  const startAngleMove = (el, f) => {
+    el.src = f.src;
+    el.alt = f.alt;
+    el.style.setProperty("--angle-from", f.from);
+    el.style.setProperty("--angle-to", f.to);
+    el.style.animation = "none";
+    el.getBoundingClientRect();
+    el.style.animation = `yupyeeCameraAngle ${DURATION}ms cubic-bezier(0.35, 0, 0.65, 1) forwards`;
+  };
+
+  startAngleMove(layers[0], frames[0]);
+  layers[0].style.opacity = "1";
+  layers[0].style.zIndex = "2";
+  layers[0].style.webkitMaskImage = "none";
+  layers[0].style.maskImage = "none";
+  layers[1].style.opacity = "0";
+  layers[1].style.zIndex = "1";
+
+  setInterval(() => {
+    const nextIdx = (frameIdx + 1) % frames.length;
+    const prevLayer = layers[active];
+    const nextLayer = layers[1 - active];
+
+    startAngleMove(nextLayer, frames[nextIdx]);
+    nextLayer.style.zIndex = "3";
+    prevLayer.style.zIndex = "2";
+    nextLayer.style.opacity = "1";
+    nextLayer.classList.remove("grad-wipe-in");
+    nextLayer.getBoundingClientRect();
+    nextLayer.classList.add("grad-wipe-in");
+
+    setTimeout(() => {
+      prevLayer.style.opacity = "0";
+      prevLayer.style.zIndex = "1";
+      nextLayer.style.zIndex = "2";
+      nextLayer.classList.remove("grad-wipe-in");
+      nextLayer.style.webkitMaskImage = "none";
+      nextLayer.style.maskImage = "none";
+    }, WIPE + 120);
+
+    frameIdx = nextIdx;
+    active = 1 - active;
+  }, DURATION - WIPE);
+})();
+</script>
+<!-- YUPYEE_NATURE_END -->
+<!-- YUPYEE_TOC_TUNE_START -->
+<script>
+(() => {
+  const applyToc = () => {
+    const candidates = document.querySelectorAll(
+      "nav[aria-label*='目次'], nav[aria-label*='TOC'], .toc, #toc, .article-index, #article-index"
+    );
+    candidates.forEach((el) => {
+      el.classList.add("yupyee-article-toc");
+      el.querySelectorAll("a").forEach((a) => a.classList.add("yupyee-toc-chip"));
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyToc, { once: true });
+  } else {
+    applyToc();
+  }
+})();
+</script>
+<!-- YUPYEE_TOC_TUNE_END -->
+    <footer id="site-footer" class="yupyee-footer-bar" aria-label="お問い合わせ・サイト情報">
+    <div class="yupyee-footer-bar-inner">
+      <div class="yupyee-footer-left">
+        <p class="yupyee-footer-title">ゆっぴぃの記録</p>
+        <p class="yupyee-footer-meta">
+          Ver. 0.1.0 &nbsp;|&nbsp;
+          <a href="../mailto:yuyutaro.2007@gmail.com">yuyutaro.2007@gmail.com</a> &nbsp;|&nbsp;
+          <a href="../https://x.com/Yupyee2418ac" target="_blank" rel="noopener noreferrer">X (@Yupyee2418ac)</a> &nbsp;|&nbsp;
+          <a href="../https://atcoder.jp/" target="_blank" rel="noopener noreferrer">AtCoder ↗</a> &nbsp;|&nbsp;
+          <a href="../https://github.com/Yupyee2418/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </p>
+      </div>
+      <div class="yupyee-footer-right">
+        <nav class="yupyee-footer-nav" aria-label="フッターナビゲーション">
+          <a href="../index.html">ホーム</a>
+          <a href="../index.html#profile">自己紹介</a>
+          <a href="../works.html">作品</a>
+          <a href="../contact.html">お問い合わせはこちら</a>
+          <a href="../privacy.html">プライバシーポリシー</a>
+          <a href="../notices.html">注意事項</a>
+        
+          <a id="yupyee-x-share" href="https://twitter.com/intent/tweet?text=%E3%82%86%E3%81%A3%E3%81%B4%E3%81%83%E3%81%AE%E8%A8%98%E9%8C%B2%E3%82%92%E6%9B%B4%E6%96%B0%EF%BC%81%20%23AtCoder%20%23%E7%AB%B6%E3%83%97%E3%83%AD" target="_blank" rel="noopener noreferrer">Xで通知・共有 ↗</a>
+        </nav>
+        <p class="yupyee-footer-copy">Copyright © 2026 Yupyee All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

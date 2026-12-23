@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>記事一覧 | AtogawaConan</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="site-logo" href="../index.html">AtogawaConan</a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="../index.html">ホーム</a>
+        <a href="../profile.html">自己紹介</a>
+        <div class="nav-article-wrap">
+          <a href="index.html" aria-current="page">記事</a>
+          <div class="nav-article-sub" aria-label="記事カテゴリー">
+            <a href="index.html?cat=math">数学</a>
+            <a href="index.html?cat=programming">キョウプロ</a>
+          </div>
+        </div>
+        <a href="../works.html">作品</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <p class="tgrv-label">ARTICLES</p>
+          <h1>記事一覧</h1>
+          <p class="section-sub">いろんなことを記事にまとめていきます</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="article-search-input" class="search-input" type="search" placeholder="キーワード検索" aria-label="記事検索">
+        <select id="article-category-select" class="category-select" aria-label="カテゴリー絞り込み">
+          <option value="all">すべて</option>
+          <option value="math">数学</option>
+          <option value="programming">キョウプロ</option>
+          <option value="other">その他</option>
+        </select>
+      </div>
+
+      <div class="cards-grid" id="article-list"></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <h2>記事を追加・編集（サイト内エディタ）</h2>
+        <div class="editor-actions-top">
+          <button type="button" id="export-json-btn" class="mini-btn">articles.json 書き出し</button>
+          <button type="button" id="restore-default-btn" class="mini-btn">初期状態に戻す</button>
+        </div>
+      </div>
+      <form id="article-editor-form" class="editor-form">
+        <input type="hidden" id="edit-article-id">
+        <label>タイトル<input name="title" required placeholder="記事タイトル"></label>
+        <label>カテゴリー
+          <select name="category">
+            <option value="programming">キョウプロ</option>
+            <option value="math">数学</option>
+            <option value="other">その他</option>
+          </select>
+        </label>
+        <label>日付<input type="date" name="date" value="2026-12-21"></label>
+        <label>ファイル名<input name="file" value="abc489-first-brown.html" placeholder="例: abc489-first-brown.html"></label>
+        <label class="full">概要<textarea name="description" rows="3" required placeholder="記事の概要"></textarea></label>
+        <div class="full editor-submit-row">
+          <button type="submit" class="primary-btn">保存・反映</button>
+          <button type="button" id="reset-editor-btn" class="mini-btn">入力クリア</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="site-logo" href="../index.html">AtogawaConan</a>
+    <small>© AtogawaConan</small>
+  </footer>
+  <script src="articles.js"></script>
+  <script>initArticlesPage("all");</script>
+</body>
+</html>
