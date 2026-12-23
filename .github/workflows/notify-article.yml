@@ -68,7 +68,7 @@ jobs:
 
   prepare-x-link:
     needs: detect-articles
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && needs.detect-articles.result == 'success' && needs.detect-articles.outputs.has_new == 'true')
+    if: always() and (github.event_name == 'workflow_dispatch' or (github.event_name == 'push' and needs.detect-articles.result == 'success' and needs.detect-articles.outputs.has_new == 'true'))
     runs-on: ubuntu-latest
     environment: x-post
     steps:
