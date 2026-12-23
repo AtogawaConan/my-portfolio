@@ -2087,3 +2087,70 @@ main,
   }
 }
 /* === /desktop-fix-v5 === */
+/* === layout-latest === */
+@media (min-width: 901px) {
+  #profile .yupyee-bio-row {
+    justify-content: flex-start !important;
+  }
+
+  #profile .yupyee-bio-row .tg-bio {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: min(310px, 34vw) !important;
+    max-width: 310px !important;
+  }
+
+  #profile .yupyee-bio-row .yupyee-bio-aside img {
+    object-position: 100% 35% !important;
+    transform: translateX(12%) scale(1.04) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  #yupyee-reel,
+  .yupyee-reel-stage,
+  video.yupyee-reel-video {
+    display: none !important;
+  }
+
+  section#reel-section,
+  .yupyee-hero-reel-row {
+    display: block !important;
+    clear: both !important;
+    width: 100% !important;
+    margin-bottom: 24px !important;
+  }
+
+  aside.yupyee-reel-aside,
+  aside.yupyee-reel-aside img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+  }
+
+  section#latest-articles {
+    clear: both !important;
+    margin-top: 24px !important;
+  }
+
+  section#profile,
+  #profile .yupyee-bio-row,
+  #profile .tg-bio {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+/* === /layout-latest === */
