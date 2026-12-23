@@ -1934,6 +1934,7 @@ main,
     padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
   }
 
+  /* 目次：黒背景＋白文字 */
   header nav a,
   nav a,
   .nav a,
@@ -1941,47 +1942,57 @@ main,
   a[href^="#"] {
     background: #111111 !important;
     color: #ffffff !important;
-    border: 1px solid #111111 !important;
+    border: 1px solid #2a2a2a !important;
     border-radius: 999px !important;
     padding: 6px 12px !important;
     font-weight: 700 !important;
     text-decoration: none !important;
-    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
     opacity: 1 !important;
   }
 
-  #reel-section,
-  #reel-section .yupyee-hero-reel-row,
+  /* スマホは映像ステージ・動画を完全非表示 */
+  #yupyee-reel,
+  .yupyee-hero-reel-row > .yupyee-reel-stage,
+  video.yupyee-reel-video {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* リムル：左端まで切れないよう全体表示 */
   .yupyee-hero-reel-row {
     display: flex !important;
     flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 14px !important;
+    align-items: center !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin: 0 !important;
+    margin: 0 0 16px 0 !important;
     padding: 0 !important;
-    overflow: visible !important;
-  }
-
-  .yupyee-hero-reel-row > .yupyee-reel-stage {
-    display: none !important;
   }
 
   .yupyee-hero-reel-row > .yupyee-reel-aside {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     position: static !important;
     flex: none !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
+    height: auto !important;
+    min-height: 220px !important;
     margin: 0 !important;
     padding: 8px !important;
     background: #141414 !important;
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 14px !important;
-    display: block !important;
     overflow: visible !important;
     transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 
   .yupyee-hero-reel-row > .yupyee-reel-aside img {
@@ -1990,14 +2001,17 @@ main,
     max-width: 100% !important;
     min-width: 0 !important;
     height: auto !important;
-    max-height: min(72vh, 640px) !important;
+    max-height: 70dvh !important;
     margin: 0 !important;
     padding: 0 !important;
-    transform: none !important;
     object-fit: contain !important;
     object-position: center center !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
 
+  /* 自己紹介（#profile）：画面幅いっぱい＆中央寄せ */
   #profile,
   #profile .yupyee-bio-row,
   #profile .yupyee-bio-card,
@@ -2007,8 +2021,7 @@ main,
     inset: auto !important;
     display: flex !important;
     flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 12px !important;
+    align-items: center !important;
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
@@ -2019,30 +2032,25 @@ main,
     padding-right: 14px !important;
     overflow: visible !important;
     clear: both !important;
+    text-align: center !important;
   }
 
   #profile .yupyee-bio-card,
   #profile .yupyee-bio-card > *,
   #profile p,
   #profile ul,
-  #profile ol {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    text-align: left !important;
-    overflow-wrap: anywhere !important;
-  }
-
+  #profile ol,
   #profile h1,
   #profile h2,
   #profile h3 {
     width: 100% !important;
     max-width: 100% !important;
+    min-width: 0 !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
     text-align: center !important;
+    list-style-position: inside !important;
+    overflow-wrap: anywhere !important;
   }
 }
 /* === /mobile-split-v3 === */

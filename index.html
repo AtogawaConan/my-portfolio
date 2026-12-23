@@ -41,7 +41,7 @@
           <video class="yupyee-reel-video" src="assets/videos/325502.mp4" autoplay muted playsinline preload="auto"></video>
           <video class="yupyee-reel-video" src="assets/videos/147572-791696914.mp4" autoplay muted playsinline preload="auto"></video>
       </div>
-  <aside class="yupyee-reel-aside" aria-label="映像横画像"><img src="assets/images/rimuru.jpeg" alt="リムル 画像" loading="lazy"></aside>
+  <aside class="yupyee-reel-aside" aria-label="映像横画像"><img src="assets/images/rimuru.jpeg" alt="リムル 画像"></aside>
 </div>
       <div aria-hidden="true"></div>
     </section>
@@ -148,6 +148,7 @@
   if (!videos.length) return;
 
   const FALLBACK_MS = 6500;
+  if (window.matchMedia('(max-width: 900px)').matches) { videos.forEach(v => v.pause()); return; }
   let index = Math.max(0, videos.findIndex(v => v.classList.contains('is-active')));
   let seq = 0;
   let endedForSeq = -1;
