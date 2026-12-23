@@ -144,57 +144,93 @@
   const videos = [...document.querySelectorAll('video.yupyee-reel-video')];
   if (!videos.length) return;
 
-  let index = Math.max(0, videos.findIndex(v => v.classList.contains('is-active')));
   const INTERVAL_MS = 6500;
+  let index = Math.max(0, videos.findIndex(v => v.classList.contains('is-active')));
+  let timer = null;
+  const pauseTimers = new WeakMap();
 
-  const activate = (nextIdx) => {
+  const ensurePlay = (v) => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    v.loop = true;
+
+    const tryPlay = () => {
+      const pr = v.play();
+      if (pr && typeof pr.catch === 'function') {
+        pr.catch((err) => console.warn('[reel play blocked]', v.getAttribute('src'), err));
+      }
+    };
+
+    if (v.readyState >= 2) {
+      tryPlay();
+    } else {
+      v.preload = 'auto';
+      v.load();
+      v.addEventListener('canplay', tryPlay, { once: true });
+    }
+  };
+
+  const activate = (nextIdx, resetTime = true) => {
+    const prevIndex = index;
     index = ((nextIdx % videos.length) + videos.length) % videos.length;
-    const current = videos[index];
 
     videos.forEach((v, i) => {
-      const isTarget = i === index;
-      v.muted = true;
-      v.playsInline = true;
-      if (isTarget) {
+      const prevTimer = pauseTimers.get(v);
+      if (prevTimer) {
+        clearTimeout(prevTimer);
+        pauseTimers.delete(v);
+      }
+
+      if (i === index) {
         v.classList.remove('is-leaving');
         v.classList.add('is-active');
-        const p = v.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      } else {
-        if (v.classList.contains('is-active')) {
-          v.classList.remove('is-active');
-          v.classList.add('is-leaving');
-          setTimeout(() => v.classList.remove('is-leaving'), 950);
+        if (resetTime && i !== prevIndex) {
+          try { v.currentTime = 0; } catch (_) {}
         }
-        v.pause();
+        ensurePlay(v);
+      } else {
+        const wasActive = v.classList.contains('is-active');
+        v.classList.remove('is-active');
+        if (wasActive) {
+          v.classList.add('is-leaving');
+          const t = setTimeout(() => {
+            v.classList.remove('is-leaving');
+            if (!v.classList.contains('is-active')) v.pause();
+          }, 950);
+          pauseTimers.set(v, t);
+        } else {
+          v.classList.remove('is-leaving');
+          v.pause();
+        }
       }
     });
-
-    return current;
   };
 
-  activate(index);
-
-  let timer = setInterval(() => activate(index + 1), INTERVAL_MS);
   const restartTimer = () => {
-    clearInterval(timer);
-    timer = setInterval(() => activate(index + 1), INTERVAL_MS);
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => activate(index + 1, true), INTERVAL_MS);
   };
 
-  videos.forEach((v) => {
+  videos.forEach((v, i) => {
     v.addEventListener('error', () => {
-      console.error('[reel video error]', v.getAttribute('src'), v.error);
-      activate(index + 1);
-      restartTimer();
+      console.error('[reel video error]', i, v.getAttribute('src'), v.error);
+      if (i === index) {
+        activate(index + 1, true);
+        restartTimer();
+      }
     });
   });
 
-  document.addEventListener('pointerdown', () => activate(index), { once: true });
+  activate(index, false);
+  restartTimer();
+
+  document.addEventListener('pointerdown', () => ensurePlay(videos[index]), { once: true });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      clearInterval(timer);
+      if (timer) clearInterval(timer);
     } else {
-      activate(index);
+      ensurePlay(videos[index]);
       restartTimer();
     }
   });
