@@ -1770,26 +1770,60 @@ main,
   text-align: left !important;
 }
 
-/* === hide-article-bars === */
-.tg-cards,
+/* === card-side-arrows === */
+#latest-articles,
+#latest-articles .tg-cards-wrap,
 #latest-articles .tg-cards,
-.tg-cards-wrap {
-  overflow-x: hidden !important;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
+.tg-cards-wrap,
+.tg-cards {
   border-top: none !important;
   border-bottom: none !important;
 }
 
-.tg-cards::-webkit-scrollbar,
-#latest-articles .tg-cards::-webkit-scrollbar,
-.yupyee-card-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+.tg-cards-wrap {
+  position: relative !important;
 }
 
-.tg-cards .tg-card,
-.tg-cards .tg-card:hover {
-  border: none !important;
+.tg-cards,
+#latest-articles .tg-cards {
+  overflow-x: auto !important;
+  scroll-behavior: smooth;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.tg-cards::-webkit-scrollbar,
+#latest-articles .tg-cards::-webkit-scrollbar,
+.yupyee-card-scrollbar,
+.yupyee-card-arrow,
+.yupyee-card-track,
+.yupyee-card-thumb {
+  display: none !important;
+}
+
+.yupyee-slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(24, 24, 23, 0.18);
+  background: rgba(255, 255, 255, 0.94);
+  color: #181817;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.yupyee-slide-prev { left: 8px; }
+.yupyee-slide-next { right: 8px; }
+
+.yupyee-slide-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
 }

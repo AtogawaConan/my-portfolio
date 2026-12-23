@@ -64,6 +64,8 @@
           <p>ojを自分が扱いやすいように拡張したものです</p>
         </a>
       </div>
+        <button type="button" class="yupyee-slide-btn yupyee-slide-prev" aria-label="左へスライド">‹</button>
+        <button type="button" class="yupyee-slide-btn yupyee-slide-next" aria-label="右へスライド">›</button>
       </div>
           <button type="button" class="yupyee-card-arrow" data-dir="1" aria-label="右へスクロール">▶</button>
         </div>
@@ -138,5 +140,30 @@
       </div>
     </div>
   </footer>
+
+<script>
+(() => {
+  document.querySelectorAll('.tg-cards-wrap').forEach((wrap) => {
+    const track = wrap.querySelector('.tg-cards');
+    const prev = wrap.querySelector('.yupyee-slide-prev');
+    const next = wrap.querySelector('.yupyee-slide-next');
+    if (!track || !prev || !next) return;
+
+    const step = () => Math.max(220, Math.round(track.clientWidth * 0.7));
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = max <= 2 || track.scrollLeft >= max - 2;
+    };
+
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+})();
+</script>
+
 </body>
 </html>
