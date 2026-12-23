@@ -2074,26 +2074,21 @@ main,
   }
 }
 /* === /mobile-split-v3 === */
-
 /* === desktop-fix-v5 === */
 @media (min-width: 901px) {
   #profile .tg-bio {
-    max-width: calc(100% - 36px) !important;
-    padding-right: 24px !important;
+    max-width: calc(100% - 24px) !important;
+    padding-right: 16px !important;
     box-sizing: border-box !important;
   }
 
-  .yupyee-hero-reel-row > .yupyee-reel-aside,
-  aside.yupyee-reel-aside {
-    margin-left: 16px !important;
-    overflow: hidden !important;
+  .yupyee-hero-reel-row > .yupyee-reel-aside {
+    margin-left: 12px !important;
   }
 
-  .yupyee-hero-reel-row > .yupyee-reel-aside img,
-  aside.yupyee-reel-aside img {
+  .yupyee-hero-reel-row > .yupyee-reel-aside img {
     object-fit: cover !important;
-    object-position: 75% center !important;
+    object-position: 100% 25% !important;
   }
 }
 /* === /desktop-fix-v5 === */
-
