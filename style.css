@@ -1916,3 +1916,132 @@ main,
 }
 /* === /mobile-clean-v2 === */
 
+/* === mobile-split-v3 === */
+@media (max-width: 900px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  /* 目次・ナビリンクを黒ベースで高コントラスト化（iOS/Android共通） */
+  header nav a,
+  nav a,
+  .nav a,
+  .toc a,
+  a[href^="#"] {
+    background: #111111 !important;
+    color: #ffffff !important;
+    border: 1px solid #111111 !important;
+    border-radius: 999px !important;
+    padding: 6px 12px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+    opacity: 1 !important;
+  }
+
+  /* スマホは動画ステージを非表示にし、ミリムを大きく全体表示 */
+  #reel-section,
+  #reel-section .yupyee-hero-reel-row,
+  .yupyee-hero-reel-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .yupyee-hero-reel-row > .yupyee-reel-stage {
+    display: none !important;
+  }
+
+  .yupyee-hero-reel-row > .yupyee-reel-aside {
+    position: relative !important;
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    min-height: 300px !important;
+    max-height: none !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    padding: 6px !important;
+    background: #141414 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .yupyee-hero-reel-row > .yupyee-reel-aside img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: min(72vh, 640px) !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  /* 自己紹介（#profile）：中央寄せ＆重なり・潰れ解消 */
+  #profile,
+  #profile .yupyee-bio-row,
+  #profile .yupyee-bio-card,
+  #profile .yupyee-bio-aside,
+  .yupyee-bio-row {
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    transform: none !important;
+    margin: 0 auto 16px auto !important;
+    overflow: visible !important;
+    clear: both !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  #profile .yupyee-bio-card,
+  #profile .yupyee-bio-card p,
+  #profile .yupyee-bio-card h1,
+  #profile .yupyee-bio-card h2,
+  #profile .yupyee-bio-card h3 {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #profile * {
+    max-width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+/* === /mobile-split-v3 === */
+
