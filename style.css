@@ -1653,7 +1653,7 @@ main,
 .yupyee-hero-reel-row {
   display: flex !important;
   flex-direction: row !important;
-  align-items: flex-start !important;
+  align-items: stretch !important;
   gap: 16px !important;
   width: 100% !important;
 }
@@ -1661,45 +1661,49 @@ main,
   flex: 0 0 calc(66.666% - 8px) !important;
   width: calc(66.666% - 8px) !important;
   min-width: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
 }
 .yupyee-hero-reel-row > .yupyee-reel-stage video,
 .yupyee-hero-reel-row > .yupyee-reel-stage iframe,
 .yupyee-hero-reel-row > .yupyee-reel-stage img {
   display: block !important;
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
   min-height: 0 !important;
-  max-height: none !important;
-  aspect-ratio: auto !important;
-  object-fit: initial !important;
+  object-fit: cover !important;
 }
 .yupyee-hero-reel-row > .yupyee-reel-aside {
   flex: 0 0 calc(33.334% - 8px) !important;
   width: calc(33.334% - 8px) !important;
   min-width: 0 !important;
+  aspect-ratio: 16 / 9 !important;
   background: none !important;
   border: none !important;
   border-radius: 0 !important;
   padding: 0 !important;
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 .yupyee-hero-reel-row > .yupyee-reel-aside img {
   display: block !important;
   width: 100% !important;
-  height: auto !important;
+  height: 100% !important;
   max-width: none !important;
-  max-height: none !important;
   border-radius: 0 !important;
-  object-fit: initial !important;
+  object-fit: cover !important;
 }
 @media (max-width: 900px) {
   .yupyee-hero-reel-row {
-    flex-direction: column !important;
+    flex-direction: row !important;
+    gap: 10px !important;
   }
-  .yupyee-hero-reel-row > .yupyee-reel-stage,
+  .yupyee-hero-reel-row > .yupyee-reel-stage {
+    flex: 0 0 calc(66.666% - 5px) !important;
+    width: calc(66.666% - 5px) !important;
+  }
   .yupyee-hero-reel-row > .yupyee-reel-aside {
-    flex: 1 1 auto !important;
-    width: 100% !important;
+    flex: 0 0 calc(33.334% - 5px) !important;
+    width: calc(33.334% - 5px) !important;
   }
 }
 /* YUPYEE_REEL_ASIDE_FIX_END */
