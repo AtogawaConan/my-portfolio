@@ -147,19 +147,35 @@
   const videos = [...document.querySelectorAll('video.yupyee-reel-video')];
   if (!videos.length) return;
 
-  const MAX_HOLD_MS = 10000;
+  const FALLBACK_MS = 6500;
   let index = Math.max(0, videos.findIndex(v => v.classList.contains('is-active')));
+  let seq = 0;
+  let endedForSeq = -1;
   let fallbackTimer = null;
-  let switching = false;
   const pauseTimers = new WeakMap();
 
-  const playOnce = (v) => {
+  const clearFallback = () => {
+    if (fallbackTimer) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
+  };
+
+  const advanceOnce = (expectedSeq) => {
+    if (expectedSeq !== seq || endedForSeq === expectedSeq) return;
+    endedForSeq = expectedSeq;
+    clearFallback();
+    activate(index + 1, true);
+  };
+
+  const playOnce = (v, token) => {
     v.muted = true;
     v.defaultMuted = true;
     v.playsInline = true;
     v.loop = false;
 
     const run = () => {
+      if (token !== seq) return;
       const pr = v.play();
       if (pr && typeof pr.catch === 'function') {
         pr.catch((err) => console.warn('[reel play blocked]', v.getAttribute('src'), err));
@@ -176,16 +192,10 @@
   };
 
   const activate = (nextIdx, resetTime = true) => {
-    if (switching) return;
-    switching = true;
-
     const prevIndex = index;
     index = ((nextIdx % videos.length) + videos.length) % videos.length;
-
-    if (fallbackTimer) {
-      clearTimeout(fallbackTimer);
-      fallbackTimer = null;
-    }
+    const token = ++seq;
+    clearFallback();
 
     videos.forEach((v, i) => {
       const prevTimer = pauseTimers.get(v);
@@ -200,7 +210,7 @@
         if (resetTime && i !== prevIndex) {
           try { v.currentTime = 0; } catch (_) {}
         }
-        playOnce(v);
+        playOnce(v, token);
       } else {
         const wasActive = v.classList.contains('is-active');
         v.classList.remove('is-active');
@@ -218,37 +228,34 @@
       }
     });
 
-    // ended が発火しない環境向けの保険（1回分を超えたときだけ次へ）
-    fallbackTimer = setTimeout(() => {
-      activate(index + 1, true);
-    }, MAX_HOLD_MS);
-
-    queueMicrotask(() => { switching = false; });
+    fallbackTimer = setTimeout(() => advanceOnce(token), FALLBACK_MS);
   };
 
   videos.forEach((v, i) => {
     v.addEventListener('ended', () => {
-      if (i === index) activate(index + 1, true);
+      if (i === index) advanceOnce(seq);
     });
     v.addEventListener('error', () => {
       console.error('[reel video error]', i, v.getAttribute('src'), v.error);
-      if (i === index) activate(index + 1, true);
+      if (i === index) advanceOnce(seq);
     });
   });
 
   activate(index, false);
 
-  document.addEventListener('pointerdown', () => playOnce(videos[index]), { once: true });
+  document.addEventListener('pointerdown', () => {
+    const v = videos[index];
+    if (v && v.paused) playOnce(v, seq);
+  }, { once: true });
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      if (fallbackTimer) {
-        clearTimeout(fallbackTimer);
-        fallbackTimer = null;
-      }
+      clearFallback();
     } else {
-      playOnce(videos[index]);
-      if (fallbackTimer) clearTimeout(fallbackTimer);
-      fallbackTimer = setTimeout(() => activate(index + 1, true), MAX_HOLD_MS);
+      const token = seq;
+      playOnce(videos[index], token);
+      clearFallback();
+      fallbackTimer = setTimeout(() => advanceOnce(token), FALLBACK_MS);
     }
   });
 })();
