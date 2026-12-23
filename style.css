@@ -1746,88 +1746,93 @@ main,
 }
 
 #profile .yupyee-bio-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
-  align-items: end;
-  gap: 12px;
-  min-height: 480px;
-  padding: 20px 0 0;
-  overflow: visible;
-  background: transparent;
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  min-height: 540px !important;
+  padding: 24px !important;
+  overflow: hidden !important;
+  border-radius: 18px !important;
+  background: #f7f5f0 !important;
+}
+
+#profile .yupyee-bio-row .yupyee-bio-aside {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+
+#profile .yupyee-bio-row .yupyee-bio-aside::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    115deg,
+    rgba(247, 245, 240, 0.36) 0%,
+    rgba(247, 245, 240, 0.08) 42%,
+    rgba(247, 245, 240, 0) 72%
+  ) !important;
+}
+
+#profile .yupyee-bio-row .yupyee-bio-aside img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 74% 18% !important;
+  display: block !important;
 }
 
 #profile .yupyee-bio-row .tg-bio {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 390px;
-  margin: 0;
-  padding: 18px 20px;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
-  text-align: left;
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(350px, 46vw) !important;
+  max-width: 350px !important;
+  margin: 0 !important;
+  padding: 15px 17px !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  line-height: 1.42 !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
+  text-align: left !important;
 }
 
 #profile .yupyee-bio-row .tg-bio p,
 #profile .yupyee-bio-row .tg-bio ul {
-  margin: 0;
+  margin: 0 !important;
 }
 
 #profile .yupyee-bio-row .tg-bio-name {
-  font-size: 16px;
+  font-size: 15px !important;
 }
 
 #profile .yupyee-bio-row .tg-bio-line {
-  margin-bottom: 6px;
+  margin-bottom: 5px !important;
 }
 
 #profile .yupyee-bio-row .yupyee-about-subhead {
-  margin: 10px 0 4px;
-  font-size: 13px;
-}
-
-#profile .yupyee-bio-row .yupyee-bio-aside {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 0 -44px;
-  align-self: end;
-  pointer-events: none;
-}
-
-#profile .yupyee-bio-row .yupyee-bio-aside::after {
-  content: none;
-}
-
-#profile .yupyee-bio-row .yupyee-bio-aside img {
-  width: min(640px, 100%);
-  margin-left: auto;
-  max-height: 520px;
-  object-fit: contain;
-  object-position: right bottom;
-  display: block;
+  margin: 7px 0 2px !important;
+  font-size: 12px !important;
 }
 
 @media (max-width: 900px) {
   #profile .yupyee-bio-row {
-    grid-template-columns: 1fr;
-    min-height: 0;
-    gap: 12px;
-  }
-  #profile .yupyee-bio-row .tg-bio {
-    max-width: 100%;
-  }
-  #profile .yupyee-bio-row .yupyee-bio-aside {
-    margin: -24px 0 0;
+    min-height: 460px !important;
+    padding: 14px !important;
   }
   #profile .yupyee-bio-row .yupyee-bio-aside img {
-    width: min(420px, 100%);
-    max-height: 360px;
-    margin: 0 auto;
-    object-position: center bottom;
+    object-position: 68% 20% !important;
+  }
+  #profile .yupyee-bio-row .tg-bio {
+    width: min(320px, 88vw) !important;
+    max-width: 320px !important;
+    padding: 13px 15px !important;
+    background: rgba(255, 255, 255, 0.86) !important;
   }
 }
