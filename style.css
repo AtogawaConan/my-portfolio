@@ -1593,50 +1593,14 @@ footer#site-footer, .yupyee-footer-bar {
   position: relative;
 }
 
-.yupyee-card-scrollbar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 4px 6px;
-  background: #f5f5f5;
-  border: 1px solid rgba(24, 24, 23, 0.12);
-  border-radius: 3px;
-}
 
-.yupyee-card-arrow {
-  flex: 0 0 auto;
-  width: 22px;
-  height: 18px;
-  border: none;
-  background: transparent;
-  color: #6b6b66;
-  font-size: 11px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0;
-}
-.yupyee-card-arrow:hover {
-  color: #181817;
-}
 
-.yupyee-card-track {
-  position: relative;
-  flex: 1 1 auto;
-  height: 10px;
-  background: transparent;
-  cursor: pointer;
-}
 
-.yupyee-card-thumb {
-  position: relative;
-  height: 10px;
-  min-width: 48px;
-  width: 40%;
-  background: #8c8c88;
-  border-radius: 999px;
-  transition: transform 0.12s ease-out;
-}
+
+
+
+
+
 /* YUPYEE_CARD_BAR_END */
 /* YUPYEE_COMPACT_WHITE_START */
 body,
@@ -1772,16 +1736,19 @@ main,
   background: linear-gradient(
     90deg,
     rgba(247, 245, 240, 0.88) 0%,
-    rgba(247, 245, 240, 0.45) 34%,
-    rgba(247, 245, 240, 0) 62%
+    rgba(247, 245, 240, 0.42) 34%,
+    rgba(247, 245, 240, 0) 64%
   ) !important;
 }
 
 #profile .yupyee-bio-row .yupyee-bio-aside img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: contain !important;
-  object-position: 100% 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: 100% 35% !important;
+  transform: translateX(4%) scale(1.04) !important;
+  transform-origin: right bottom !important;
   display: block !important;
 }
 
@@ -1801,37 +1768,4 @@ main,
   -webkit-backdrop-filter: blur(8px) !important;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12) !important;
   text-align: left !important;
-}
-
-#profile .yupyee-bio-row .tg-bio p,
-#profile .yupyee-bio-row .tg-bio ul {
-  margin: 0 !important;
-}
-
-#profile .yupyee-bio-row .tg-bio-name {
-  font-size: 15px !important;
-}
-
-#profile .yupyee-bio-row .tg-bio-line {
-  margin-bottom: 5px !important;
-}
-
-#profile .yupyee-bio-row .yupyee-about-subhead {
-  margin: 7px 0 2px !important;
-  font-size: 12px !important;
-}
-
-@media (max-width: 900px) {
-  #profile .yupyee-bio-row {
-    min-height: 460px !important;
-    padding: 14px !important;
-  }
-  #profile .yupyee-bio-row .yupyee-bio-aside img {
-    object-position: 50% 100% !important;
-  }
-  #profile .yupyee-bio-row .tg-bio {
-    width: min(320px, 88vw) !important;
-    max-width: 320px !important;
-    padding: 13px 15px !important;
-  }
 }

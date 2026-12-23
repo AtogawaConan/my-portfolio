@@ -61,14 +61,10 @@
         </a>
         <a class="tg-card" href="articles/works/cp-sample-runner.html">
 <h3>cp-sample-runner</h3>
-          <p>競技プログラミング向けサンプル実行環境。</p>
+          <p>ojを自分が扱いやすいように拡張したものです</p>
         </a>
       </div>
-        <div class="yupyee-card-scrollbar" role="group" aria-label="記事カードスクロールバー">
-          <button type="button" class="yupyee-card-arrow" data-dir="-1" aria-label="左へスクロール">◀</button>
-          <div class="yupyee-card-track" aria-hidden="true">
-            <div class="yupyee-card-thumb"></div>
-          </div>
+      </div>
           <button type="button" class="yupyee-card-arrow" data-dir="1" aria-label="右へスクロール">▶</button>
         </div>
       </div>
@@ -142,115 +138,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    (() => {
-      const videos = Array.from(document.querySelectorAll('.yupyee-reel-video'));
-      if (!videos.length) return;
-      const MAX_MS = 5000;
-      const FADE_MS = 900;
-      let current = 0;
-      let timer = null;
-
-      const show = (nextIndex) => {
-        const prev = videos[current];
-        const next = videos[nextIndex];
-        current = nextIndex;
-
-        videos.forEach((v) => {
-          if (v !== prev && v !== next) {
-            v.classList.remove('is-active', 'is-leaving');
-            v.pause();
-          }
-        });
-
-        next.currentTime = 0;
-        next.classList.remove('is-leaving');
-        next.classList.add('is-active');
-        next.play().catch(() => {});
-
-        if (prev && prev !== next) {
-          prev.classList.remove('is-active');
-          prev.classList.add('is-leaving');
-          setTimeout(() => {
-            prev.classList.remove('is-leaving');
-            prev.pause();
-          }, FADE_MS);
-        }
-
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          show((current + 1) % videos.length);
-        }, MAX_MS);
-      };
-
-      videos.forEach((v, i) => {
-        const advance = () => {
-          if (i === current) {
-            clearTimeout(timer);
-            show((current + 1) % videos.length);
-          }
-        };
-        v.addEventListener('ended', advance);
-        v.addEventListener('error', advance);
-      });
-
-      show(0);
-    })();
-  </script>
-<!-- YUPYEE_CARD_BAR_JS -->
-  <script>
-    (() => {
-      const wrap = document.querySelector('.tg-cards-wrap');
-      if (!wrap) return;
-      const track = wrap.querySelector('.yupyee-card-track');
-      const thumb = wrap.querySelector('.yupyee-card-thumb');
-      const cards = wrap.querySelector('.tg-cards');
-      const prevBtn = wrap.querySelector('.yupyee-card-arrow[data-dir="-1"]');
-      const nextBtn = wrap.querySelector('.yupyee-card-arrow[data-dir="1"]');
-      if (!track || !thumb || !cards) return;
-
-      const items = Array.from(cards.querySelectorAll('.tg-card'));
-      let index = 0;
-
-      const sync = () => {
-        const count = Math.max(items.length, 1);
-        const ratio = Math.min(1, cards.clientWidth / Math.max(cards.scrollWidth, 1));
-        const thumbPct = Math.max(18, ratio * 100);
-        thumb.style.width = thumbPct + '%';
-
-        const maxScroll = Math.max(cards.scrollWidth - cards.clientWidth, 0);
-        const scrollRatio = maxScroll > 0 ? cards.scrollLeft / maxScroll : index / Math.max(count - 1, 1);
-        const freeSpace = Math.max(track.clientWidth - thumb.clientWidth, 0);
-        thumb.style.transform = `translateX(${freeSpace * scrollRatio}px)`;
-      };
-
-      const step = (delta) => {
-        if (cards.scrollWidth > cards.clientWidth + 4) {
-          const amount = Math.max(260, cards.clientWidth * 0.75) * delta;
-          cards.scrollBy({ left: amount, behavior: 'smooth' });
-        } else if (items.length) {
-          index = (index + delta + items.length) % items.length;
-          items.forEach((el, i) => {
-            el.style.order = String((i - index + items.length) % items.length);
-          });
-          sync();
-        }
-      };
-
-      prevBtn?.addEventListener('click', () => step(-1));
-      nextBtn?.addEventListener('click', () => step(1));
-      track.addEventListener('click', (e) => {
-        const rect = track.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(rect.width, 1)));
-        if (cards.scrollWidth > cards.clientWidth + 4) {
-          cards.scrollTo({ left: (cards.scrollWidth - cards.clientWidth) * ratio, behavior: 'smooth' });
-        }
-      });
-      cards.addEventListener('scroll', sync, { passive: true });
-      window.addEventListener('resize', sync);
-      sync();
-    })();
-  </script>
 </body>
 </html>
