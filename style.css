@@ -1765,3 +1765,43 @@ main,
   }
 }
 /* YUPYEE_BIO_SWAP_END */
+
+/* === profile-bio-left-column === */
+#profile .yupyee-bio-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  align-items: start;
+  gap: 28px;
+}
+
+#profile .yupyee-bio-row .tg-bio {
+  grid-column: 1;
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  max-width: none;
+  text-align: left;
+}
+
+#profile .yupyee-bio-row .yupyee-bio-aside {
+  grid-column: 2;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+#profile .yupyee-bio-row .yupyee-bio-aside img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  #profile .yupyee-bio-row {
+    grid-template-columns: 1fr;
+  }
+  #profile .yupyee-bio-row .tg-bio,
+  #profile .yupyee-bio-row .yupyee-bio-aside {
+    grid-column: 1;
+  }
+}
