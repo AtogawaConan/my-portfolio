@@ -1781,7 +1781,7 @@ main,
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
-  object-position: 74% 18% !important;
+  object-position: 92% 18% !important;
   display: block !important;
 }
 
@@ -1827,7 +1827,7 @@ main,
     padding: 14px !important;
   }
   #profile .yupyee-bio-row .yupyee-bio-aside img {
-    object-position: 68% 20% !important;
+    object-position: 85% 20% !important;
   }
   #profile .yupyee-bio-row .tg-bio {
     width: min(320px, 88vw) !important;
