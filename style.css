@@ -2075,3 +2075,25 @@ main,
 }
 /* === /mobile-split-v3 === */
 
+/* === desktop-fix-v5 === */
+@media (min-width: 901px) {
+  #profile .tg-bio {
+    max-width: calc(100% - 36px) !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+  }
+
+  .yupyee-hero-reel-row > .yupyee-reel-aside,
+  aside.yupyee-reel-aside {
+    margin-left: 16px !important;
+    overflow: hidden !important;
+  }
+
+  .yupyee-hero-reel-row > .yupyee-reel-aside img,
+  aside.yupyee-reel-aside img {
+    object-fit: cover !important;
+    object-position: 75% center !important;
+  }
+}
+/* === /desktop-fix-v5 === */
+
