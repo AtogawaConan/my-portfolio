@@ -34,12 +34,12 @@
     <section id="reel-section" class="yupyee-hero-reel-row" aria-label="トップ映像">
       <div class="yupyee-hero-reel-row">
   <div class="yupyee-reel-stage" id="yupyee-reel">
-                    <video class="yupyee-reel-video is-active" src="assets/videos/6718-195124814.mp4" autoplay loop muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/65032-512069374.mp4" autoplay loop muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/242896.mp4" autoplay loop muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/7327-199383333.mp4" autoplay loop muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/325502.mp4" autoplay loop muted playsinline preload="metadata"></video>
-          <video class="yupyee-reel-video" src="assets/videos/147572-791696914.mp4" autoplay loop muted playsinline preload="metadata"></video>
+                              <video class="yupyee-reel-video is-active" src="assets/videos/6718-195124814.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/65032-512069374.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/242896.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/7327-199383333.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/325502.mp4" autoplay loop muted playsinline preload="auto"></video>
+          <video class="yupyee-reel-video" src="assets/videos/147572-791696914.mp4" autoplay loop muted playsinline preload="auto"></video>
       </div>
   <aside class="yupyee-reel-aside" aria-label="映像横画像"><img src="assets/images/rimuru.jpeg" alt="リムル 画像" loading="lazy"></aside>
 </div>
@@ -143,19 +143,60 @@
 (() => {
   const videos = [...document.querySelectorAll('video.yupyee-reel-video')];
   if (!videos.length) return;
-  const playActive = () => {
-    const active = videos.find(v => v.classList.contains('is-active')) || videos[0];
-    videos.forEach(v => {
-      if (v !== active) v.pause();
+
+  let index = Math.max(0, videos.findIndex(v => v.classList.contains('is-active')));
+  const INTERVAL_MS = 6500;
+
+  const activate = (nextIdx) => {
+    index = ((nextIdx % videos.length) + videos.length) % videos.length;
+    const current = videos[index];
+
+    videos.forEach((v, i) => {
+      const isTarget = i === index;
+      v.muted = true;
+      v.playsInline = true;
+      if (isTarget) {
+        v.classList.remove('is-leaving');
+        v.classList.add('is-active');
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else {
+        if (v.classList.contains('is-active')) {
+          v.classList.remove('is-active');
+          v.classList.add('is-leaving');
+          setTimeout(() => v.classList.remove('is-leaving'), 950);
+        }
+        v.pause();
+      }
     });
-    active.muted = true;
-    active.playsInline = true;
-    active.play().catch(() => {});
+
+    return current;
   };
-  playActive();
-  document.addEventListener('pointerdown', playActive, { once: true });
+
+  activate(index);
+
+  let timer = setInterval(() => activate(index + 1), INTERVAL_MS);
+  const restartTimer = () => {
+    clearInterval(timer);
+    timer = setInterval(() => activate(index + 1), INTERVAL_MS);
+  };
+
+  videos.forEach((v) => {
+    v.addEventListener('error', () => {
+      console.error('[reel video error]', v.getAttribute('src'), v.error);
+      activate(index + 1);
+      restartTimer();
+    });
+  });
+
+  document.addEventListener('pointerdown', () => activate(index), { once: true });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) playActive();
+    if (document.hidden) {
+      clearInterval(timer);
+    } else {
+      activate(index);
+      restartTimer();
+    }
   });
 })();
 </script>
