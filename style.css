@@ -1739,43 +1739,17 @@ main,
   }
 }
 /* YUPYEE_REEL_ASIDE_FIX_END */
-
-/* YUPYEE_BIO_SWAP_START */
-.yupyee-bio-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 24px;
-  align-items: start;
-}
-.yupyee-bio-row .yupyee-bio-aside {
-  order: 1;
-}
-.yupyee-bio-row .tg-bio {
-  order: 2;
-}
-@media (max-width: 900px) {
-  .yupyee-bio-row {
-    grid-template-columns: 1fr;
-  }
-  .yupyee-bio-row .tg-bio {
-    order: 1;
-  }
-  .yupyee-bio-row .yupyee-bio-aside {
-    order: 2;
-  }
-}
-/* YUPYEE_BIO_SWAP_END */
-
 /* === profile-bio-left-column === */
 #profile .yupyee-bio-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
   align-items: start;
   gap: 28px;
 }
 
 #profile .yupyee-bio-row .tg-bio {
   grid-column: 1;
+  grid-row: 1;
   position: relative;
   z-index: 2;
   margin: 0;
@@ -1785,6 +1759,7 @@ main,
 
 #profile .yupyee-bio-row .yupyee-bio-aside {
   grid-column: 2;
+  grid-row: 1;
   position: relative;
   z-index: 1;
   margin: 0;
@@ -1796,12 +1771,13 @@ main,
   display: block;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   #profile .yupyee-bio-row {
     grid-template-columns: 1fr;
   }
   #profile .yupyee-bio-row .tg-bio,
   #profile .yupyee-bio-row .yupyee-bio-aside {
     grid-column: 1;
+    grid-row: auto;
   }
 }
