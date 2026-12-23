@@ -1831,3 +1831,88 @@ main,
 .tg-cards .tg-card:hover {
   border-color: rgba(24, 24, 23, 0.36) !important;
 }
+
+/* === mobile-clean-v2 === */
+@media (max-width: 900px) {
+  /* 目次リンクを目立つ色にする */
+  header nav a,
+  nav a,
+  .nav a,
+  .toc a,
+  a[href^="#"] {
+    color: #0f172a !important;
+    background: #fde047 !important;
+    border: 1px solid #0f172a !important;
+    border-radius: 999px !important;
+    padding: 4px 10px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+  }
+
+  /* リールは縦積み＆ミリムを全体表示 */
+  .yupyee-hero-reel-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .yupyee-hero-reel-row > .yupyee-reel-stage {
+    flex: none !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden !important;
+  }
+
+  .yupyee-hero-reel-row > .yupyee-reel-aside {
+    flex: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 220px !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background: #f8fafc !important;
+    padding: 8px !important;
+    border-radius: 12px !important;
+  }
+
+  .yupyee-hero-reel-row > .yupyee-reel-aside img {
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 360px !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  /* 自己紹介（#profile）の重なり・潰れを解消 */
+  #profile,
+  #profile .yupyee-bio-row,
+  #profile .yupyee-bio-card,
+  .yupyee-bio-row {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    margin: 0 0 12px 0 !important;
+    clear: both !important;
+  }
+
+  #profile .yupyee-bio-card,
+  #profile .yupyee-bio-row > * {
+    position: static !important;
+    inset: auto !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+/* === /mobile-clean-v2 === */
+
