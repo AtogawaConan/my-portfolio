@@ -1,4 +1,4 @@
-name: Notify X on New Article
+name: Notify X on New Article (Manual Link)
 
 on:
   push:
@@ -7,48 +7,94 @@ on:
     paths:
       - "articles/**/*.html"
       - "!articles/index.html"
+  workflow_dispatch:
+    inputs:
+      article_path:
+        description: "例: articles/programming/abc489-first-brown.html"
+        required: true
+        type: string
+      message:
+        description: "投稿文（空欄ならデフォルト文言）"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
 
 jobs:
-  prepare-x-notice:
+  detect-articles:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    outputs:
+      has_new: ${{ steps.detect.outputs.has_new }}
+      articles_json: ${{ steps.detect.outputs.articles_json }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 2
 
-      - name: Detect added articles & build X intent URL
+      - name: Detect added articles
         id: detect
         shell: python3
         run: |
-          import os, subprocess, urllib.parse
+          import json, os, subprocess
 
           before = os.environ.get("GITHUB_EVENT_BEFORE", "")
           sha = os.environ.get("GITHUB_SHA", "HEAD")
           added = []
           if before and set(before) != {"0"}:
-              out = subprocess.check_output(
-                  ["git", "diff", "--name-only", "--diff-filter=A", before, sha],
-                  text=True,
-              )
-              added = [
-                  p.strip() for p in out.splitlines()
-                  if p.strip().startswith("articles/") and p.strip().endswith(".html") and p.strip() != "articles/index.html"
-              ]
+            out = subprocess.check_output(
+                ["git", "diff", "--name-only", "--diff-filter=A", before, sha],
+                text=True,
+            )
+            added = [
+                p.strip() for p in out.splitlines()
+                if p.strip().startswith("articles/")
+                and p.strip().endswith(".html")
+                and p.strip() != "articles/index.html"
+            ]
 
-          lines = ["### 新着記事のX投稿リンク"]
-          if not added:
-              lines.append("- 新規追加ファイルは検出されませんでした。")
-          for path in added:
-              url = f"https://yupyee2418.github.io/my-portfolio/{path}"
-              text = f"記事を追加しました：{path}"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"has_new={'true' if added else 'false'}\n")
+            f.write(f"articles_json={json.dumps(added, ensure_ascii=False)}\n")
+
+  prepare-x-link:
+    needs: detect-articles
+    if: github.event_name == 'workflow_dispatch' || needs.detect-articles.outputs.has_new == 'true'
+    runs-on: ubuntu-latest
+    environment: x-post
+    steps:
+      - name: Build X intent URLs
+        shell: python3
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          ARTICLES_JSON: ${{ needs.detect-articles.outputs.articles_json }}
+          MANUAL_PATH: ${{ inputs.article_path }}
+          CUSTOM_MESSAGE: ${{ inputs.message }}
+        run: |
+          import json, os, urllib.parse
+
+          base = "https://yupyee2418.github.io/my-portfolio/"
+          custom = os.environ.get("CUSTOM_MESSAGE", "").strip()
+          lines = ["### X投稿用リンク（承認後に開く）"]
+
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+            path = os.environ["MANUAL_PATH"].strip().lstrip("/")
+            url = base + path
+            text = custom if custom else f"記事を追加しました：{path}"
+            intent = "https://twitter.com/intent/tweet?" + urllib.parse.urlencode({"text": text, "url": url})
+            lines.append(f"- [{path}]({intent})")
+          else:
+            articles = json.loads(os.environ.get("ARTICLES_JSON") or "[]")
+            for path in articles:
+              url = base + path
+              text = custom if custom else f"記事を追加しました：{path}"
               intent = "https://twitter.com/intent/tweet?" + urllib.parse.urlencode({"text": text, "url": url})
               lines.append(f"- [{path}]({intent})")
 
-          summary = "\n".join(lines)
+          summary = "\n".join(lines) + "\n"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
-              f.write(summary + "\n")
+            f.write(summary)
           print(summary)
